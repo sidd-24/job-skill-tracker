@@ -8,21 +8,21 @@ Which skills do employers in Germany ask for, and does that change over time? A 
 ## Results
 
 <!-- RESULTS:START -->
-*7,955 postings in Germany, published 2026-11-03 to 2026-12-05. Updated automatically.*
+*8,107 postings in Germany, published 2026-11-03 to 2026-12-06. Updated automatically.*
 
 ![Top skills](docs/top_skills.png)
 
-- **1305 postings** are for working students, interns, thesis students or juniors.
+- **1330 postings** are for working students, interns, thesis students or juniors.
 - **40% of postings are written in English**, and 14% of those still ask for fluent German (vs 44% of German-language postings).
 
 | Role family | Postings | Fluent German asked | Written in English | Most mentioned skills |
 |---|---:|---:|---:|---|
-| software engineering | 1344 | 20% | 66% | Python (33%), CI/CD (25%), TypeScript (21%), SQL (20%), Linux (18%) |
-| sales & marketing | 1052 | 41% | 27% | MS Office (11%), Excel (9%), LLM / GenAI (4%), SAP (3%), Agile / Scrum (2%) |
-| ML & AI | 587 | 24% | 57% | LLM / GenAI (46%), Python (42%), Machine learning (28%), SQL (19%), TypeScript (14%) |
-| product & project management | 398 | 34% | 32% | MS Office (15%), Jira (11%), Agile / Scrum (10%), Excel (8%), LLM / GenAI (7%) |
-| data & analytics | 354 | 27% | 51% | SQL (44%), Python (42%), Excel (18%), ETL (16%), Machine learning (16%) |
-| IT operations & support | 117 | 32% | 11% | MS Office (45%), Linux (26%), Azure (18%), Jira (6%), SQL (6%) |
+| software engineering | 1370 | 20% | 66% | Python (34%), CI/CD (25%), TypeScript (21%), SQL (20%), Linux (18%) |
+| sales & marketing | 1075 | 40% | 27% | MS Office (10%), Excel (9%), LLM / GenAI (4%), SAP (3%), Agile / Scrum (2%) |
+| ML & AI | 599 | 24% | 56% | LLM / GenAI (46%), Python (43%), Machine learning (28%), SQL (19%), TypeScript (15%) |
+| product & project management | 399 | 34% | 32% | MS Office (15%), Jira (11%), Agile / Scrum (10%), Excel (8%), LLM / GenAI (7%) |
+| data & analytics | 362 | 28% | 51% | SQL (44%), Python (42%), Excel (19%), ETL (16%), Machine learning (16%) |
+| IT operations & support | 119 | 32% | 11% | MS Office (45%), Linux (27%), Azure (18%), Jira (6%), SQL (6%) |
 
 Role families with fewer than 25 postings are left out of the table.
 
