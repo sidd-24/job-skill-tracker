@@ -8,20 +8,20 @@ Which skills do employers in Germany ask for, and does that change over time? A 
 ## Results
 
 <!-- RESULTS:START -->
-*10,907 postings in Germany, published 2026-11-03 to 2026-12-20. Updated automatically.*
+*11,057 postings in Germany, published 2026-11-03 to 2026-12-21. Updated automatically.*
 
 ![Top skills](docs/top_skills.png)
 
-- **1785 postings** are for working students, interns, thesis students or juniors.
+- **1809 postings** are for working students, interns, thesis students or juniors.
 - **41% of postings are written in English**, and 13% of those still ask for fluent German (vs 43% of German-language postings).
 
 | Role family | Postings | Fluent German asked | Written in English | Most mentioned skills |
 |---|---:|---:|---:|---|
-| software engineering | 1931 | 19% | 66% | Python (34%), CI/CD (26%), TypeScript (19%), Linux (19%), SQL (19%) |
-| sales & marketing | 1441 | 39% | 29% | MS Office (10%), Excel (9%), LLM / GenAI (5%), SAP (2%), Agile / Scrum (2%) |
-| ML & AI | 815 | 25% | 55% | LLM / GenAI (46%), Python (42%), Machine learning (27%), SQL (19%), TypeScript (14%) |
-| product & project management | 531 | 32% | 35% | MS Office (13%), Agile / Scrum (10%), Jira (9%), Excel (8%), LLM / GenAI (7%) |
-| data & analytics | 498 | 30% | 48% | SQL (46%), Python (43%), Excel (18%), Machine learning (18%), ETL (17%) |
+| software engineering | 1951 | 19% | 66% | Python (33%), CI/CD (26%), TypeScript (19%), Linux (19%), SQL (19%) |
+| sales & marketing | 1461 | 39% | 29% | MS Office (10%), Excel (9%), LLM / GenAI (5%), SAP (2%), Agile / Scrum (2%) |
+| ML & AI | 825 | 25% | 54% | LLM / GenAI (46%), Python (42%), Machine learning (27%), SQL (19%), TypeScript (14%) |
+| product & project management | 534 | 32% | 35% | MS Office (13%), Agile / Scrum (10%), Jira (10%), Excel (8%), LLM / GenAI (7%) |
+| data & analytics | 508 | 30% | 48% | SQL (46%), Python (42%), Machine learning (19%), Excel (18%), ETL (17%) |
 | IT operations & support | 167 | 33% | 9% | MS Office (43%), Linux (31%), Azure (15%), SQL (7%), Jira (5%) |
 
 Role families with fewer than 25 postings are left out of the table.
