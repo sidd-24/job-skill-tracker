@@ -11,6 +11,7 @@ from pathlib import Path
 import matplotlib
 import pandas as pd
 
+import collect
 import skills
 
 matplotlib.use("Agg")
@@ -72,7 +73,9 @@ def plot_trend(trend: pd.DataFrame, top: list[str], path):
     fig, ax = plt.subplots(figsize=(7, 3.4))
     for skill in top:
         ax.plot(trend["week"], trend[skill], marker="o", markersize=3, label=skill)
+    ax.set_xticks(trend["week"], trend["week"].dt.strftime("%d %b"))
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel("Week starting")
     ax.set_ylabel("Share of the week's postings")
     ax.legend(frameon=False, fontsize=8, ncols=3)
     ax.spines[["top", "right"]].set_visible(False)
@@ -91,13 +94,13 @@ def markdown(postings: pd.DataFrame, roles: pd.DataFrame, has_trend: bool) -> st
         "",
         "![Top skills](docs/top_skills.png)",
         "",
-        f"- **{len(entry)} postings** are for working students, interns, thesis students or juniors.",
+        f"- **{len(entry):,} postings** are for working students, interns, thesis students or juniors.",
         f"- **{len(english) / len(postings):.0%} of postings are written in English**, and {german_req(english):.0%} of those "
         f"still ask for fluent German (vs {german_req(postings[postings['language'] == 'German']):.0%} of German-language postings).",
         "",
         "| Role family | Postings | Fluent German asked | Written in English | Most mentioned skills |",
         "|---|---:|---:|---:|---|",
-        *[f"| {r.role} | {r.postings} | {r.german_required:.0%} | {r.english_posting:.0%} | {', '.join(r.top_skills)} |"
+        *[f"| {r.role} | {r.postings:,} | {r.german_required:.0%} | {r.english_posting:.0%} | {', '.join(r.top_skills)} |"
           for r in roles.itertuples()],
         "",
         f"Role families with fewer than {MIN_ROLE_POSTINGS} postings are left out of the table.",
@@ -116,7 +119,8 @@ def update_readme(section: str, path="README.md"):
 
 
 def main():
-    postings = skills.annotate(pd.read_parquet("data/postings.parquet"))
+    # a job that the same company posts again for the same place counts once
+    postings = skills.annotate(collect.load().drop_duplicates(["company", "title", "location"]))
     Path("docs").mkdir(exist_ok=True)
     Path("results").mkdir(exist_ok=True)
     plot_top_skills(postings, "docs/top_skills.png")
@@ -133,8 +137,9 @@ def main():
                "skills_entry_level": skill_shares(postings[postings["level"].isin(ENTRY)], exclude=[]).round(4).to_dict(),
                "by_role": roles.to_dict("records"), "weekly": trend.astype({"week": str}).to_dict("records")}
     Path("results/summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    update_readme(markdown(postings, roles, has_trend))
-    print(markdown(postings, roles, has_trend))
+    section = markdown(postings, roles, has_trend)
+    update_readme(section)
+    print(section)
 
 
 if __name__ == "__main__":

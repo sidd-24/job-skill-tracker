@@ -15,6 +15,7 @@ import skills
     ("Analysen in Python/R und Excel", {"Python", "R", "Excel"}),
     ("Build ETL jobs in Airflow and dbt", {"ETL", "Airflow", "dbt"}),
     ("CI/CD mit GitHub Actions", {"CI/CD"}),
+    ("React and Spark, plus PySpark", {"React", "Spark"}),
 ])
 def test_skills_are_found(text, expected):
     assert set(skills.extract(text)) == expected
@@ -26,6 +27,7 @@ def test_skills_are_found(text, expected):
     "Ein Vertrag mit Sales-Provision",                      # "rag" inside a word was matched as RAG
     "R&D department in Berlin",                             # a bare R is not the language R
     "Wir sind ein agiles Go-to-market Team",                # "Go" is not Golang
+    "You excel at teamwork, react quickly and spark ideas",  # verbs, not tools
 ])
 def test_words_inside_other_words_do_not_match(text):
     assert skills.extract(text) == []
@@ -38,6 +40,14 @@ def test_words_inside_other_words_do_not_match(text):
     ("Fluent German and English required", True),
     ("Business-fluent German is a plus", True),
     ("German speakers welcome, English is our working language", False),
+    ("Deutschkenntnisse auf C1-Niveau", True),
+    ("Du sprichst Deutsch und Englisch fließend", True),
+    ("Sehr gute Kenntnisse in Deutsch", True),
+    ("Fluency in English and German", True),
+    ("Native-level German", True),
+    ("Fluent English. German is a plus", False),
+    ("Fluent in English (German a plus)", False),
+    ("Sehr gutes Englisch, Deutschkenntnisse von Vorteil", False),
 ])
 def test_german_requirement(text, expected):
     assert ("German (fluent)" in skills.extract(text)) is expected
@@ -46,6 +56,7 @@ def test_german_requirement(text, expected):
 @pytest.mark.parametrize("title, job_types, expected", [
     ("Werkstudent Data Analytics (m/w/d)", [], "working student"),
     ("Working Student Marketing", [], "working student"),
+    ("Werkstudium Social Media", [], "working student"),
     ("Praktikum Controlling", [], "internship"),
     ("Software Engineer", ["Praktikum"], "internship"),
     ("Masterarbeit Batteriezellen", [], "thesis"),
@@ -65,6 +76,10 @@ def test_level(title, job_types, expected):
     ("Product Owner Payments", "product & project management"),
     ("Account Manager DACH", "sales & marketing"),
     ("Office Manager", "other"),
+    ("Cloud Engineer", "software engineering"),
+    ("Propulsion Engineer", "other engineering"),           # used to count as software engineering
+    ("Entwicklungsingenieur Elektronik", "other engineering"),
+    ("Business Developer", "sales & marketing"),
 ])
 def test_role(title, expected):
     assert skills.role(title) == expected
@@ -87,11 +102,19 @@ def test_plain_text_unescapes_before_stripping_tags():
     assert skills.plain_text("&lt;p&gt;Python &amp; SQL&lt;/p&gt;<br>") == "Python & SQL"
 
 
-def test_merge_keeps_the_first_sighting():
-    old = pd.DataFrame({"slug": ["a"], "first_seen": ["2026-11-01"], "created_at": pd.to_datetime(["2026-10-30"])})
-    new = pd.DataFrame({"slug": ["a", "b"], "first_seen": ["2026-11-02"] * 2, "created_at": pd.to_datetime(["2026-10-30", "2026-11-02"])})
-    merged = collect.merge(old, new)
-    assert merged.set_index("slug")["first_seen"].to_dict() == {"a": "2026-11-01", "b": "2026-11-02"}
+def test_each_day_gets_its_own_file_and_keeps_the_first_sighting(tmp_path):
+    def seen(day, *slugs):
+        return pd.DataFrame({"slug": slugs, "first_seen": day, "created_at": pd.Timestamp(day)})
+
+    assert collect.save_new(seen("2026-11-01", "a"), "2026-11-01", tmp_path) == 1
+    first_file = (tmp_path / "postings_2026-11-01.parquet").read_bytes()
+    assert collect.save_new(seen("2026-11-02", "a", "b"), "2026-11-02", tmp_path) == 1
+    assert collect.save_new(seen("2026-11-02", "b", "c"), "2026-11-02", tmp_path) == 1    # second run on that day
+    assert collect.save_new(seen("2026-11-03", "a"), "2026-11-03", tmp_path) == 0
+    assert collect.load(tmp_path).set_index("slug")["first_seen"].to_dict() == {
+        "a": "2026-11-01", "b": "2026-11-02", "c": "2026-11-02"}
+    assert (tmp_path / "postings_2026-11-01.parquet").read_bytes() == first_file          # old files are never rewritten
+    assert len(list(tmp_path.iterdir())) == 2
 
 
 def test_readme_section_is_replaced(tmp_path):

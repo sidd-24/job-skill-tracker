@@ -7,6 +7,20 @@ import re
 
 import pandas as pd
 
+
+def fluent(german_name: str, english_name: str) -> str:
+    """Pattern for postings that ask for a language at C1 level or better, in German or English wording."""
+    strong = r"flie(?:ß|ss)end\w*|verhandlungssicher\w*"
+    between = r"auf|mind(?:estens|\.)?|min\.|ab|und|sowie|deutsch\w*|englisch\w*|sprache|ist|sehr|gut|level|niveau|in|wort|schrift"
+    link = ("level|or|native|speaker|proficiency|fluency|command|knowledge|skills|communication|language|of|in|both|written|"
+            "spoken|verbal|oral|and|german|english")
+    return (rf"(?:{strong}|sehr gut\w*|exzellent\w*)\s+(?:(?:\w+\s+)?|(?:sprach)?kenntnisse (?:in|der) (?:\w+ )?){german_name}\w*"
+            rf"|{german_name}\w*(?:[\s(:,/&-]+(?:{between}))*[\s(:,/-]*(?:c1|c2|muttersprach\w*|{strong})"
+            rf"|(?:fluen(?:t|cy)|native|excellent|c1|c2)(?:[\s/&-]+(?:{link}))*[\s/-]+{english_name}"
+            rf"|{english_name}(?:\s+(?:language|skills|proficiency|speaker|at|level|is))*[\s(:,-]*(?:at least )?(?:c1|c2|native|fluency)"
+            rf"|{english_name}(?: and (?:german|english))? fluently")
+
+
 # canonical skill -> pattern (case-insensitive, matched on word boundaries)
 SKILLS = {
     # programming
@@ -14,9 +28,9 @@ SKILLS = {
     "JavaScript": r"javascript|\bjs\b", "TypeScript": r"typescript", "C#": r"c#|\.net", "C++": r"c\+\+",
     "Golang": r"golang", "PHP": r"php", "Kotlin": r"kotlin", "Scala": r"scala",
     "R": r"(?:python|sql)\s*(?:,|/|and|und|&)\s*r\b|\br\s*(?:,|/)\s*(?:python|sql)|rstudio",
-    # data and BI
-    "Excel": r"excel", "Power BI": r"power\s?bi", "Tableau": r"tableau", "Qlik": r"qlik", "SAP": r"sap|s/4\s?hana",
-    "dbt": r"dbt", "Airflow": r"airflow", "Spark": r"spark|pyspark", "Databricks": r"databricks",
+    # data and BI. Excel, Spark and React need their capital letter: "to excel at" is not a skill
+    "Excel": r"(?-i:Excel|EXCEL)", "Power BI": r"power\s?bi", "Tableau": r"tableau", "Qlik": r"qlik", "SAP": r"sap|s/4\s?hana",
+    "dbt": r"dbt", "Airflow": r"airflow", "Spark": r"(?-i:Spark|SPARK)|pyspark", "Databricks": r"databricks",
     "Snowflake": r"snowflake", "Kafka": r"kafka", "ETL": r"etl|elt|data pipelines?|datenpipelines?",
     # ML and AI
     "Machine learning": r"machine learning|maschinelles lernen|\bml\b", "Deep learning": r"deep learning",
@@ -26,24 +40,19 @@ SKILLS = {
     # cloud and engineering
     "AWS": r"aws|amazon web services", "Azure": r"azure", "GCP": r"gcp|google cloud", "Docker": r"docker",
     "Kubernetes": r"kubernetes|k8s", "Terraform": r"terraform", "CI/CD": r"ci/cd|ci-cd|github actions|gitlab ci|jenkins",
-    "Git": r"git(?!hub actions)", "Linux": r"linux", "React": r"react(?:\.js)?", "Angular": r"angular",
+    "Git": r"git(?!hub actions)", "Linux": r"linux", "React": r"(?-i:React|REACT)(?:\.?js)?|react\.?js", "Angular": r"angular",
     "Node.js": r"node\.?js", "REST APIs": r"rest(?:ful)?[- ]apis?|rest-schnittstellen",
     # ways of working
     "Agile / Scrum": r"agile?|scrum|kanban", "Jira": r"jira", "Confluence": r"confluence",
     "MS Office": r"ms[- ]?office|microsoft office|office 365|microsoft 365|powerpoint",
     # language requirements
-    "German (fluent)": r"(?:fließend\w*|fliessend\w*|verhandlungssicher\w*|sehr gut\w*|exzellent\w*)\s+(?:\w+\s+)?deutsch\w*"
-                       r"|deutsch\w*\s*(?:\(|-)?\s*(?:c1|c2|muttersprach\w*|fließend|verhandlungssicher)"
-                       r"|(?:fluent|native|business[- ]fluent|excellent)\s+(?:\w+\s+)?german|german\s*\(?(?:c1|c2)",
-    "English (fluent)": r"(?:fließend\w*|fliessend\w*|verhandlungssicher\w*|sehr gut\w*)\s+(?:\w+\s+)?englisch\w*"
-                        r"|englisch\w*\s*(?:\(|-)?\s*(?:c1|c2|fließend|verhandlungssicher)"
-                        r"|(?:fluent|native|business[- ]fluent|excellent)\s+(?:\w+\s+)?english|english\s*\(?(?:c1|c2)",
+    "German (fluent)": fluent("deutsch", "german"), "English (fluent)": fluent("englisch", "english"),
 }
 # the group matters: without it the boundaries would only apply to the first alternative
 COMPILED = {name: re.compile(rf"(?<!\w)(?:{pattern})(?!\w)", re.IGNORECASE) for name, pattern in SKILLS.items()}
 
 LEVELS = [
-    ("working student", r"werkstudent|working student|studentische"),
+    ("working student", r"werkstud|working student|studentische"),
     ("internship", r"praktik|intern(?:ship)?\b|pflichtpraktikum"),
     ("thesis", r"abschlussarbeit|masterarbeit|bachelorarbeit|thesis"),
     ("trainee / apprenticeship", r"ausbildung|azubi|trainee|duales studium|dual student"),
@@ -51,12 +60,17 @@ LEVELS = [
     ("junior", r"junior|berufseinsteiger|entry"),
 ]
 ROLES = [
-    ("data & analytics", r"data|daten|analyst|analytics|business intelligence|\bbi\b|reporting|controlling"),
+    # ML & AI comes before data, since "ML engineer" or "data scientist (AI)" belong there
     ("ML & AI", r"machine learning|\bml\b|\bai\b|\bki\b|künstliche intelligenz|llm|deep learning"),
-    ("software engineering", r"software|developer|entwickler|programmier|frontend|backend|full[- ]?stack|devops|engineer"),
+    ("data & analytics", r"data|daten|analyst|analytics|business intelligence|\bbi\b|reporting|controlling"),
+    ("software engineering", r"software|(?<!business )developer|entwickler|programmier|frontend|backend|full[- ]?stack|dev(?:sec)?ops"
+                             r"|(?:cloud|platform|product|deployed|reliability|infrastructure|security|qa|android|ios|mobile|java"
+                             r"|web|linux|application|applications|solutions?|support|founding|genai|sw|compiler)[- ]engineer"
+                             r"|engineering manager"),
     ("product & project management", r"product (?:manager|owner)|produktmanag|project manag|projektmanag|projektleit|scrum master|pmo"),
     ("IT operations & support", r"system ?admin|it[- ]support|service desk|netzwerk|network|it[- ]administr|helpdesk"),
-    ("sales & marketing", r"sales|vertrieb|marketing|account manag|business development|kundenberat"),
+    ("sales & marketing", r"sales|vertrieb|marketing|account manag|business develop|kundenberat"),
+    ("other engineering", r"engineer|ingenieur|konstrukteur"),
 ]
 GERMAN_WORDS = {"und", "der", "die", "das", "mit", "für", "wir", "sie", "ihre", "eine", "bei", "von", "zu", "auf"}
 ENGLISH_WORDS = {"and", "the", "with", "for", "we", "you", "your", "our", "to", "of", "in", "a", "is", "are"}
@@ -80,9 +94,7 @@ def level(title: str, job_types: list[str]) -> str:
 
 
 def role(title: str) -> str:
-    # ML & AI is checked before data, since "ML engineer" or "data scientist (AI)" belong there
-    order = [ROLES[1], ROLES[0], *ROLES[2:]]
-    for name, pattern in order:
+    for name, pattern in ROLES:
         if re.search(pattern, title, re.IGNORECASE):
             return name
     return "other"
@@ -116,7 +128,6 @@ def in_germany(location: str) -> bool:
 def annotate(postings: pd.DataFrame) -> pd.DataFrame:
     """Derived fields, recomputed from the stored raw text whenever the rules change."""
     out = postings.copy()
-    out["germany"] = out["location"].map(in_germany)
     out["level"] = [level(t, list(j)) for t, j in zip(out["title"], out["job_types"])]
     out["role"] = out["title"].map(role)
     out["language"] = out["text"].map(language)

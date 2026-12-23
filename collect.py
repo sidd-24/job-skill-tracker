@@ -1,9 +1,11 @@
 """
 Collects job postings from the Arbeitnow job board API (free and public, covering Europe)
-and adds the new ones located in Germany to data/postings.parquet. The description text is
-kept, so the skill rules can be improved and re-applied to the whole history. Run daily;
-postings already stored are skipped, so the file grows into a history of what was
-advertised when.
+and saves the new ones located in Germany to data/. The description text is kept, so the
+skill rules can be improved and re-applied to the whole history. Run daily; postings already
+stored are skipped, so the files grow into a history of what was advertised when.
+
+Every run writes its own file. One growing file would be committed in full every day, which
+made the repository about 400 MB larger in seven weeks.
 
 The API asks users not to abuse it: requests are spaced out, 429 responses are respected,
 and only a limited number of pages is read per run.
@@ -23,7 +25,7 @@ import pandas as pd
 import skills
 
 API = "https://www.arbeitnow.com/api/job-board-api"
-STORE = Path("data/postings.parquet")
+STORE = Path("data")
 HEADERS = {"User-Agent": "job-skill-tracker (portfolio project; github.com/sidd-24/job-skill-tracker)"}
 PAUSE = 6          # seconds between pages
 
@@ -59,10 +61,21 @@ def to_rows(jobs: list[dict], seen_at: str) -> pd.DataFrame:
     } for job in jobs])
 
 
-def merge(stored: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
-    """Keep the first time each posting was seen."""
-    combined = pd.concat([stored, new[~new["slug"].isin(stored["slug"])]], ignore_index=True)
-    return combined.sort_values("created_at", ignore_index=True)
+def load(store: Path = STORE) -> pd.DataFrame:
+    """All postings collected so far, oldest first."""
+    return pd.concat([pd.read_parquet(path) for path in store.glob("*.parquet")]).sort_values("created_at", ignore_index=True)
+
+
+def save_new(new: pd.DataFrame, seen_at: str, store: Path = STORE) -> int:
+    """Saves the postings that are not stored yet, so each keeps the date it was first seen."""
+    if any(store.glob("*.parquet")):
+        new = new[~new["slug"].isin(load(store)["slug"])]
+    path = store / f"postings_{seen_at}.parquet"
+    if len(new):
+        store.mkdir(exist_ok=True)
+        today = [pd.read_parquet(path)] if path.exists() else []      # a second run on the same day
+        pd.concat([*today, new]).to_parquet(path, index=False, compression="zstd")
+    return len(new)
 
 
 def main(pages: int) -> None:
@@ -78,11 +91,7 @@ def main(pages: int) -> None:
         url = data["links"].get("next")
     new = pd.concat(frames, ignore_index=True).drop_duplicates("slug")
     new = new[new["location"].map(skills.in_germany)]
-    stored = pd.read_parquet(STORE) if STORE.exists() else new.iloc[0:0]
-    result = merge(stored, new)
-    STORE.parent.mkdir(exist_ok=True)
-    result.to_parquet(STORE, index=False, compression="zstd")
-    print(f"read {len(new)} postings in Germany, {len(result) - len(stored)} new, {len(result)} stored")
+    print(f"read {len(new)} postings in Germany, {save_new(new, seen_at)} new, {len(load())} stored")
 
 
 if __name__ == "__main__":
