@@ -8,21 +8,21 @@ Which skills do employers in Germany ask for, and does that change over time? A 
 ## Results
 
 <!-- RESULTS:START -->
-*10,299 postings in Germany, published 2026-11-03 to 2026-12-25. Updated automatically.*
+*10,322 postings in Germany, published 2026-11-03 to 2026-12-26. Updated automatically.*
 
 ![Top skills](docs/top_skills.png)
 
-- **1,637 postings** are for working students, interns, thesis students or juniors.
+- **1,639 postings** are for working students, interns, thesis students or juniors.
 - **44% of postings are written in English**, and 25% of those still ask for fluent German (vs 54% of German-language postings).
 
 | Role family | Postings | Fluent German asked | Written in English | Most mentioned skills |
 |---|---:|---:|---:|---|
-| sales & marketing | 1,382 | 54% | 33% | MS Office (9%), Excel (8%), LLM / GenAI (5%), SAP (2%), Agile / Scrum (2%) |
+| sales & marketing | 1,384 | 54% | 33% | MS Office (9%), Excel (8%), LLM / GenAI (5%), SAP (2%), Agile / Scrum (2%) |
 | software engineering | 1,228 | 27% | 63% | Python (34%), CI/CD (34%), TypeScript (25%), SQL (23%), AWS (23%) |
-| ML & AI | 791 | 36% | 55% | LLM / GenAI (46%), Python (41%), Machine learning (28%), SQL (19%), TypeScript (15%) |
+| ML & AI | 793 | 36% | 55% | LLM / GenAI (46%), Python (41%), Machine learning (28%), SQL (19%), TypeScript (15%) |
 | other engineering | 660 | 25% | 67% | Python (27%), Agile / Scrum (15%), C++ (11%), Linux (11%), LLM / GenAI (8%) |
 | product & project management | 528 | 42% | 36% | MS Office (13%), Agile / Scrum (10%), Jira (9%), LLM / GenAI (7%), Excel (6%) |
-| data & analytics | 475 | 33% | 54% | SQL (47%), Python (45%), Machine learning (20%), ETL (19%), Excel (15%) |
+| data & analytics | 478 | 33% | 54% | SQL (47%), Python (45%), Machine learning (20%), ETL (19%), Excel (15%) |
 | IT operations & support | 146 | 39% | 12% | MS Office (46%), Linux (25%), Azure (15%), SQL (7%), Python (7%) |
 
 Role families with fewer than 25 postings are left out of the table.
