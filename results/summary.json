@@ -1,8 +1,8 @@
 {
-  "postings": 10322,
+  "postings": 10330,
   "levels": {
-    "professional": 4963,
-    "senior / lead": 3720,
+    "professional": 4968,
+    "senior / lead": 3723,
     "working student": 719,
     "internship": 516,
     "junior": 319,
@@ -10,56 +10,56 @@
     "thesis": 2
   },
   "roles": {
-    "other": 5105,
+    "other": 5111,
     "sales & marketing": 1384,
     "software engineering": 1228,
     "ML & AI": 793,
     "other engineering": 660,
-    "product & project management": 528,
-    "data & analytics": 478,
+    "product & project management": 529,
+    "data & analytics": 479,
     "IT operations & support": 146
   },
   "languages": {
-    "German": 5816,
-    "English": 4506
+    "German": 5822,
+    "English": 4508
   },
   "skills_all": {
-    "German (fluent)": 0.4118,
-    "English (fluent)": 0.2278,
+    "German (fluent)": 0.4116,
+    "English (fluent)": 0.2276,
     "Python": 0.127,
-    "LLM / GenAI": 0.1034,
-    "MS Office": 0.0916,
-    "SQL": 0.0887,
-    "Excel": 0.072,
-    "Agile / Scrum": 0.0669,
+    "LLM / GenAI": 0.1035,
+    "MS Office": 0.0917,
+    "SQL": 0.0889,
+    "Excel": 0.0721,
+    "Agile / Scrum": 0.067,
     "CI/CD": 0.0642,
     "Machine learning": 0.0605,
-    "SAP": 0.0587,
+    "SAP": 0.0588,
     "AWS": 0.0528,
     "TypeScript": 0.0476,
     "Linux": 0.0452,
-    "Kubernetes": 0.0429,
+    "Kubernetes": 0.0428,
     "JavaScript": 0.0426,
     "Azure": 0.041,
-    "Docker": 0.0378,
+    "Docker": 0.0377,
     "React": 0.032,
-    "Git": 0.0312,
+    "Git": 0.0311,
     "Java": 0.0295,
-    "C++": 0.0292,
+    "C++": 0.0291,
     "GCP": 0.0276,
     "Terraform": 0.0271,
-    "Jira": 0.0255,
+    "Jira": 0.0256,
     "ETL": 0.0249,
-    "REST APIs": 0.0176,
+    "REST APIs": 0.0177,
     "Kafka": 0.014,
     "Power BI": 0.0135,
     "Confluence": 0.0134,
     "Kotlin": 0.0129,
-    "Databricks": 0.0126,
+    "Databricks": 0.0127,
     "Node.js": 0.0121,
     "PyTorch": 0.0118,
-    "Angular": 0.0099,
-    "Snowflake": 0.0098,
+    "Angular": 0.01,
+    "Snowflake": 0.0099,
     "Computer vision": 0.0097,
     "C#": 0.0097,
     "Spark": 0.0097,
@@ -67,9 +67,9 @@
     "dbt": 0.0073,
     "Airflow": 0.007,
     "PHP": 0.0063,
-    "TensorFlow": 0.005,
+    "TensorFlow": 0.0051,
     "Deep learning": 0.0047,
-    "Golang": 0.0041,
+    "Golang": 0.0042,
     "Scala": 0.0029,
     "scikit-learn": 0.0027,
     "NLP": 0.0026,
@@ -152,14 +152,14 @@
         "CI/CD (34%)",
         "TypeScript (25%)",
         "SQL (23%)",
-        "AWS (23%)"
+        "AWS (22%)"
       ]
     },
     {
       "role": "ML & AI",
       "postings": 793,
       "german_required": 0.3619167717528373,
-      "english_posting": 0.5523329129886507,
+      "english_posting": 0.5535939470365699,
       "top_skills": [
         "LLM / GenAI (46%)",
         "Python (41%)",
@@ -183,9 +183,9 @@
     },
     {
       "role": "product & project management",
-      "postings": 528,
-      "german_required": 0.4166666666666667,
-      "english_posting": 0.35795454545454547,
+      "postings": 529,
+      "german_required": 0.4158790170132325,
+      "english_posting": 0.3572778827977316,
       "top_skills": [
         "MS Office (13%)",
         "Agile / Scrum (10%)",
@@ -196,9 +196,9 @@
     },
     {
       "role": "data & analytics",
-      "postings": 478,
-      "german_required": 0.33472803347280333,
-      "english_posting": 0.5376569037656904,
+      "postings": 479,
+      "german_required": 0.33402922755741127,
+      "english_posting": 0.5365344467640919,
       "top_skills": [
         "SQL (47%)",
         "Python (45%)",
@@ -228,7 +228,7 @@
       "Python": 0.10273327049952875,
       "LLM / GenAI": 0.11027332704995288,
       "MS Office": 0.08294062205466542,
-      "SQL": 0.08105560791705937,
+      "SQL": 0.08011310084825636,
       "Excel": 0.07728557964184732
     },
     {
@@ -237,7 +237,7 @@
       "Python": 0.11897307451471509,
       "LLM / GenAI": 0.09016906700062617,
       "MS Office": 0.08328115216030056,
-      "SQL": 0.08641202254226675,
+      "SQL": 0.08703819661865998,
       "Excel": 0.05823418910457107
     },
     {
@@ -287,12 +287,12 @@
     },
     {
       "week": "2026-12-21",
-      "postings": 614,
-      "Python": 0.1449511400651466,
-      "LLM / GenAI": 0.13355048859934854,
-      "MS Office": 0.06514657980456026,
-      "SQL": 0.12052117263843648,
-      "Excel": 0.0781758957654723
+      "postings": 622,
+      "Python": 0.14469453376205788,
+      "LLM / GenAI": 0.13504823151125403,
+      "MS Office": 0.06752411575562701,
+      "SQL": 0.12218649517684887,
+      "Excel": 0.08038585209003216
     }
   ]
 }
